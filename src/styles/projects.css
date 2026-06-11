@@ -1,0 +1,121 @@
+.projects {
+  position: relative;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--bg-secondary);
+  border: 3px solid var(--border-color);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  border-color: var(--pixel-yellow);
+  transform: translateY(-4px);
+}
+
+.project-card-header {
+  padding: 16px;
+  background: var(--bg-card);
+  border-bottom: 3px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-trophy {
+  font-size: 2rem;
+}
+
+.project-xp {
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  color: var(--pixel-yellow);
+  padding: 4px 10px;
+  border: 2px solid var(--pixel-yellow);
+  background: rgba(254, 231, 97, 0.1);
+}
+
+.project-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.project-card-body p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.project-links {
+  padding-top: 12px;
+  border-top: 2px solid var(--border-color);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.project-link:hover {
+  border-color: var(--pixel-green);
+  color: var(--pixel-green);
+  background: rgba(99, 199, 77, 0.08);
+}
+
+.achievement-unlocked {
+  font-family: var(--font-heading);
+  font-size: 0.5rem;
+  color: var(--pixel-yellow);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

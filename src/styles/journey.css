@@ -1,0 +1,529 @@
+.about-editorial,
+.journey-section {
+  color: var(--ink, #252820);
+  background: var(--paper, #f5f4ed);
+}
+
+.about-editorial {
+  padding: 104px 0 112px;
+}
+
+.about-editorial-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr;
+  gap: 80px;
+}
+
+.about-editorial-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.about-education {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.about-education-mark {
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.about-education p {
+  margin: 0;
+}
+
+.about-education p span {
+  display: block;
+  color: var(--muted, #65695c);
+  font-size: 13px;
+}
+
+.about-editorial-copy h2 {
+  max-width: 700px;
+  margin: 0 0 27px;
+  font-family: var(--font-display, "Archivo", sans-serif);
+  font-size: clamp(29px, 3.3vw, 44px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.18;
+}
+
+.about-editorial-copy > p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted, #65695c);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-editorial-copy > .about-editorial-note {
+  margin-top: 16px;
+  color: var(--ink, #252820);
+  font-size: 15px;
+}
+
+.journey-section {
+  padding: 95px 0 115px;
+  border-top: 1px solid var(--line, #d6d8cc);
+}
+
+.journey-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 57px;
+}
+
+.journey-heading .section-heading {
+  margin-bottom: 0;
+}
+
+.journey-heading-note {
+  max-width: 300px;
+  margin: 0 0 4px;
+  color: var(--muted, #65695c);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.journey-list {
+  border-top: 1px solid var(--line, #d6d8cc);
+}
+
+.journey-entry {
+  border-bottom: 1px solid var(--line, #d6d8cc);
+}
+
+.journey-summary {
+  display: grid;
+  grid-template-columns: 0.65fr 1.5fr 42px;
+  align-items: center;
+  gap: 32px;
+  padding: 31px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.journey-summary::-webkit-details-marker {
+  display: none;
+}
+.journey-summary::marker {
+  content: "";
+}
+
+.journey-summary:focus-visible {
+  outline: 2px solid var(--ink, #252820);
+  outline-offset: 7px;
+  border-radius: 2px;
+}
+
+.journey-period {
+  align-self: start;
+  padding-top: 5px;
+  color: var(--muted, #65695c);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+}
+
+.journey-current {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--ink, #252820);
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.journey-current i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #648233;
+}
+
+.journey-role {
+  display: block;
+}
+
+.journey-role-title {
+  display: block;
+  margin-bottom: 7px;
+  font-family: var(--font-display, "Archivo", sans-serif);
+  font-size: clamp(21px, 2.2vw, 29px);
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.journey-company {
+  display: block;
+  color: var(--muted, #65695c);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.journey-toggle {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line, #d6d8cc);
+  border-radius: 50%;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.journey-toggle svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 180ms ease;
+}
+
+.journey-summary:hover .journey-toggle,
+.journey-entry[open] .journey-toggle {
+  background: var(--accent, #d9f879);
+  border-color: var(--accent, #d9f879);
+}
+
+.journey-entry[open] .journey-toggle svg {
+  transform: rotate(45deg);
+}
+
+.journey-entry-content {
+  margin-left: calc((100% - 106px) * 0.65 / 2.15 + 32px);
+  padding: 0 74px 33px 0;
+}
+
+.journey-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 18px;
+  color: var(--muted, #65695c);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+
+.journey-responsibilities {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 17px;
+  color: var(--muted, #65695c);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.journey-responsibilities li {
+  padding-left: 3px;
+}
+.journey-responsibilities li::marker {
+  font-size: 8px;
+}
+
+.journey-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 19px;
+  margin: 21px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.toolkit-section {
+  padding: 96px 0 84px;
+  color: var(--paper, #f5f4ed);
+  background: var(--ink, #252820);
+}
+
+.toolkit-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: 110px;
+}
+
+.toolkit-heading .eyebrow {
+  color: var(--accent, #d9f879);
+}
+
+.toolkit-heading .section-heading {
+  margin-bottom: 22px;
+  color: var(--paper, #f5f4ed);
+  font-size: clamp(33px, 3.5vw, 47px);
+  white-space: pre-line;
+}
+
+.toolkit-description {
+  max-width: 355px;
+  margin: 0;
+  color: #b9bdb0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.toolkit-symbol {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 43px;
+  width: fit-content;
+  color: var(--accent, #d9f879);
+  font-family: var(--font-mono, monospace);
+  font-size: 55px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.toolkit-symbol span:nth-child(2) {
+  font-size: 70px;
+  line-height: 0.9;
+}
+
+.toolkit-list {
+  margin: 0;
+}
+
+.toolkit-row {
+  padding: 21px 0 24px;
+  border-top: 1px solid #505548;
+}
+
+.toolkit-row:last-child {
+  border-bottom: 1px solid #505548;
+}
+
+.toolkit-row dt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 15px;
+  color: #b9bdb0;
+  font-size: 12px;
+}
+
+.toolkit-number {
+  color: #a4b27e;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.toolkit-row dd {
+  margin: 0 0 0 31px;
+}
+
+.toolkit-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 23px;
+  row-gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.toolkit-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  color: #b9bdb0;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.toolkit-footer span {
+  color: var(--accent, #d9f879);
+  font-size: 18px;
+}
+
+@media (max-width: 1024px) {
+  .about-editorial-layout {
+    grid-template-columns: 0.7fr 1.5fr;
+    gap: 45px;
+  }
+  .toolkit-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 55px;
+  }
+  .journey-summary {
+    grid-template-columns: 0.7fr 1.5fr 42px;
+    gap: 25px;
+  }
+  .journey-entry-content {
+    margin-left: calc((100% - 92px) * 0.7 / 2.2 + 25px);
+    padding-right: 67px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-editorial {
+    padding: 72px 0;
+  }
+  .about-editorial-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .about-editorial-aside {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 25px;
+  }
+  .about-education {
+    margin-top: 2px;
+  }
+  .about-editorial-copy h2 {
+    max-width: 600px;
+  }
+  .about-editorial-copy > p {
+    font-size: 16px;
+  }
+  .journey-section {
+    padding: 70px 0 80px;
+  }
+  .journey-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 35px;
+  }
+  .journey-heading-note {
+    max-width: 400px;
+  }
+  .journey-summary {
+    grid-template-columns: 1fr 42px;
+    gap: 14px 20px;
+    padding: 26px 0;
+  }
+  .journey-period {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 0;
+    font-size: 10px;
+  }
+  .journey-current {
+    margin-top: 0;
+    font-size: 11px;
+  }
+  .journey-role {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .journey-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .journey-entry-content {
+    margin-left: 0;
+    padding-right: 62px;
+  }
+  .journey-context {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toolkit-section {
+    padding: 72px 0;
+  }
+  .toolkit-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .toolkit-heading {
+    position: relative;
+  }
+  .toolkit-heading .section-heading {
+    max-width: 75%;
+    font-size: 38px;
+  }
+  .toolkit-description {
+    max-width: 440px;
+  }
+  .toolkit-symbol {
+    position: absolute;
+    right: 0;
+    top: 25px;
+    gap: 10px;
+    margin-top: 0;
+    font-size: 32px;
+  }
+  .toolkit-symbol span:nth-child(2) {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-editorial-aside {
+    flex-direction: column;
+    gap: 23px;
+  }
+  .about-education {
+    order: 2;
+  }
+  .about-editorial-copy h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+  .about-editorial-copy > p {
+    font-size: 15px;
+  }
+  .about-editorial-copy > .about-editorial-note {
+    font-size: 14px;
+  }
+  .journey-entry-content {
+    padding-right: 0;
+  }
+  .journey-role-title {
+    font-size: 23px;
+  }
+  .journey-company {
+    font-size: 12px;
+  }
+  .journey-responsibilities {
+    font-size: 13px;
+  }
+  .toolkit-heading .section-heading {
+    max-width: 100%;
+    font-size: 33px;
+  }
+  .toolkit-description {
+    max-width: 100%;
+    padding-right: 0;
+    font-size: 14px;
+  }
+  .toolkit-symbol {
+    display: none;
+  }
+  .toolkit-row ul {
+    column-gap: 18px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-toggle,
+  .journey-toggle svg {
+    transition: none;
+  }
+}

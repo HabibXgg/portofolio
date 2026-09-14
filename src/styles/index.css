@@ -161,6 +161,13 @@ p {
 .button-dark:hover {
   background: #424a35;
 }
+.button-outline {
+  border-color: var(--ink);
+  background: transparent;
+}
+.button-outline:hover {
+  background: var(--accent);
+}
 .button-lime {
   background: var(--accent);
   color: var(--ink);
@@ -397,8 +404,10 @@ p {
 }
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 26px;
+  row-gap: 12px;
   margin-top: 27px;
 }
 .hero-art {
@@ -2019,14 +2028,14 @@ p {
     line-height: 1.85;
   }
   .hero-actions {
-    gap: 22px;
+    gap: 14px;
     margin-top: 23px;
   }
   .hero-actions .button {
-    font-size: 13px;
-    padding: 15px 19px;
+    font-size: 12px;
+    padding: 15px 14px;
     min-height: 52px;
-    gap: 25px;
+    gap: 18px;
   }
   .hero-actions .text-link {
     font-size: 12px;

@@ -16,6 +16,7 @@ import {
   FiLayers,
   FiDatabase,
   FiExternalLink,
+  FiDownload,
 } from "react-icons/fi";
 import {
   SiReact,
@@ -26,9 +27,12 @@ import {
   SiMysql,
 } from "react-icons/si";
 import JourneySection from "./components/JourneySection";
+import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import translations from "./i18n/translations";
 import portrait from "./assets/portrait.jpeg";
+import cvUrl from "./assets/CV - Irawan Habib Yulianto.pdf?url";
 import "./styles/index.css";
+import "./styles/motion.css";
 
 const email = "habibyulianto234@gmail.com";
 const github = "https://github.com/HabibXgg";
@@ -46,6 +50,7 @@ const copy = {
       "I turn complex problems into thoughtful web experiences. From the first interaction to the last database query.",
     work: "Explore my work",
     about: "A bit about me",
+    downloadCv: "Download CV",
     portraitNote: "The human behind the code.",
     location: "Based in Central Java, Indonesia",
     scroll: "SCROLL TO EXPLORE",
@@ -115,6 +120,7 @@ const copy = {
       "Mengubah masalah kompleks menjadi pengalaman web yang bermakna. Dari interaksi pertama sampai kueri database terakhir.",
     work: "Jelajahi karyaku",
     about: "Kenali aku",
+    downloadCv: "Unduh CV",
     portraitNote: "Sosok di balik baris kode.",
     location: "Berbasis di Jawa Tengah, Indonesia",
     scroll: "GULIR UNTUK MENJELAJAH",
@@ -446,7 +452,7 @@ function Contact({ language }) {
   return (
     <section className="contact-section" id="contact">
       <div className="container contact-grid">
-        <div className="contact-copy">
+        <div className="contact-copy" data-motion="reveal">
           <span className="eyebrow">
             <span className="tiny-dot" />
             {c.contactLabel}
@@ -493,7 +499,11 @@ function Contact({ language }) {
             </div>
           </div>
         </div>
-        <form className="contact-form" onSubmit={prepareEmail}>
+        <form
+          className="contact-form"
+          onSubmit={prepareEmail}
+          data-motion="reveal"
+        >
           <div className="form-row">
             <label htmlFor="contact-name">
               {c.name}
@@ -560,6 +570,7 @@ export default function App() {
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState(0);
+  usePortfolioMotion(filter);
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
   const c = copy[language];
@@ -683,8 +694,14 @@ export default function App() {
             </div>
             <div className="hero-grid">
               <div className="hero-copy">
-                <p className="eyebrow hero-intro">{c.intro}</p>
-                <h1>
+                <p
+                  className="eyebrow hero-intro"
+                  data-motion="hero"
+                  data-motion-order="0"
+                >
+                  {c.intro}
+                </p>
+                <h1 data-motion="hero" data-motion-order="1">
                   <span>{c.headline[0]}</span>
                   <span>{c.headline[1]}</span>
                   <span className="highlight-word">
@@ -698,21 +715,38 @@ export default function App() {
                     </svg>
                   </span>
                 </h1>
-                <p className="hero-description">
+                <p
+                  className="hero-description"
+                  data-motion="hero"
+                  data-motion-order="2"
+                >
                   <strong>{c.hello}</strong> {c.description}
                 </p>
-                <div className="hero-actions">
+                <div
+                  className="hero-actions"
+                  data-motion="hero"
+                  data-motion-order="3"
+                >
                   <a className="button button-dark" href="#projects">
                     {c.work}
                     <FiArrowUpRight />
                   </a>
-                  <a className="text-link" href="#about">
-                    {c.about}
-                    <FiArrowRight />
+                  <a
+                    className="button button-outline cv-button"
+                    href={cvUrl}
+                    download="CV - Irawan Habib Yulianto.pdf"
+                    aria-label={`${c.downloadCv} (PDF)`}
+                  >
+                    {c.downloadCv}
+                    <FiDownload aria-hidden="true" />
                   </a>
                 </div>
               </div>
-              <div className="hero-art">
+              <div
+                className="hero-art"
+                data-motion="hero"
+                data-motion-order="4"
+              >
                 <div className="art-grid" aria-hidden="true" />
                 <Asterisk className="hero-asterisk" />
                 <span className="art-coordinate eyebrow" aria-hidden="true">
@@ -837,7 +871,7 @@ export default function App() {
         </div>
         <section className="work-section" id="projects">
           <div className="container">
-            <div className="work-heading">
+            <div className="work-heading" data-motion="reveal">
               <div>
                 <span className="eyebrow">
                   <span className="section-index">01 /</span> {c.selected}
@@ -876,6 +910,7 @@ export default function App() {
               {projectIndices.map((index) => (
                 <article
                   key={index}
+                  data-motion="reveal"
                   className={`project-card ${index === 0 ? "project-featured" : ""}`}
                 >
                   <button
@@ -921,7 +956,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <JourneySection language={language} />
+        <JourneySection language={language} cvUrl={cvUrl} />
         <Contact language={language} />
       </main>
       <footer className="site-footer">

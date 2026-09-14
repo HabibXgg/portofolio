@@ -1,4 +1,5 @@
 import translations from "../i18n/translations";
+import { FiArrowUpRight, FiFileText } from "react-icons/fi";
 import "../styles/journey.css";
 
 const copy = {
@@ -11,6 +12,8 @@ const copy = {
       "From a first idea to the details that make it work — I enjoy the whole process.",
     education: "Computer Engineering",
     university: "Diponegoro University",
+    viewCv: "View CV",
+    cvHint: "PDF · opens in a new tab",
     experienceEyebrow: "The journey so far",
     experienceTitle: "Learning by building.",
     experienceDescription:
@@ -37,6 +40,8 @@ const copy = {
       "Dari ide awal sampai detail yang membuatnya berjalan — saya menikmati seluruh prosesnya.",
     education: "Teknik Komputer",
     university: "Universitas Diponegoro",
+    viewCv: "Lihat CV",
+    cvHint: "PDF · dibuka di tab baru",
     experienceEyebrow: "Perjalanan sejauh ini",
     experienceTitle: "Belajar lewat karya.",
     experienceDescription:
@@ -73,7 +78,7 @@ function PlusIcon() {
   );
 }
 
-export default function JourneySection({ language = "en" }) {
+export default function JourneySection({ language = "en", cvUrl }) {
   const locale = language === "id" ? "id" : "en";
   const text = copy[locale];
   const jobs = translations[locale].experience.jobs;
@@ -98,10 +103,23 @@ export default function JourneySection({ language = "en" }) {
               </p>
             </div>
           </div>
-          <div className="about-editorial-copy">
+          <div className="about-editorial-copy" data-motion="reveal">
             <h2 id="about-title">{text.aboutTitle}</h2>
             <p>{text.aboutDescription}</p>
             <p className="about-editorial-note">{text.aboutNote}</p>
+            <a
+              className="about-cv-link"
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FiFileText aria-hidden="true" />
+              <span>
+                {text.viewCv}
+                <small>{text.cvHint}</small>
+              </span>
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
@@ -112,7 +130,7 @@ export default function JourneySection({ language = "en" }) {
         aria-labelledby="journey-title"
       >
         <div className="container">
-          <header className="journey-heading">
+          <header className="journey-heading" data-motion="reveal">
             <div>
               <p className="eyebrow">{text.experienceEyebrow}</p>
               <h2 className="section-heading" id="journey-title">
@@ -126,6 +144,7 @@ export default function JourneySection({ language = "en" }) {
             {jobs.map((job, index) => (
               <details
                 className="journey-entry"
+                data-motion="reveal"
                 key={job.company}
                 open={index === 0}
               >
@@ -182,7 +201,7 @@ export default function JourneySection({ language = "en" }) {
         aria-labelledby="toolkit-title"
       >
         <div className="container toolkit-layout">
-          <header className="toolkit-heading">
+          <header className="toolkit-heading" data-motion="reveal">
             <p className="eyebrow">{text.toolkitEyebrow}</p>
             <h2 className="section-heading" id="toolkit-title">
               {text.toolkitTitle}
@@ -197,7 +216,11 @@ export default function JourneySection({ language = "en" }) {
           <div className="toolkit-content">
             <dl className="toolkit-list">
               {technologyGroups.map((technologies, index) => (
-                <div className="toolkit-row" key={text.groups[index]}>
+                <div
+                  className="toolkit-row"
+                  key={text.groups[index]}
+                  data-motion="reveal"
+                >
                   <dt>
                     <span className="toolkit-number" aria-hidden="true">
                       0{index + 1}

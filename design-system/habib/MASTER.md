@@ -74,7 +74,11 @@ On narrow screens, simplify decorative hero details, use a disclosure navigation
 
 ## Motion
 
-Motion is a usability enhancement, not a content dependency. The project deliberately uses brief hover/focus transitions instead of the search result’s stricter instant-transition styling. Respect `prefers-reduced-motion` by disabling transitions/animations and using immediate scrolling. Do not add parallax, autoplay audio, screen shake, or perpetual blinking.
+Motion is a usability enhancement, not a content dependency. Hero elements enter with a 520ms fade/16px translation and up to 220ms stagger; selected content reveals once on scroll with a 12px translation. Content is visible by default, with Web Animations API and IntersectionObserver adding the enhancement. Filtering observes new project nodes without replaying the rest of the page. Focus or pointer interaction cancels the target's animation immediately. Initial and live `prefers-reduced-motion` preferences suppress or cancel motion. Small CV-icon and decorative-asterisk hover effects are finite. Do not add parallax, autoplay audio, screen shake, or perpetual blinking.
+
+## CV access
+
+The supplied PDF is imported as a Vite URL asset without changing its contents. The hero offers a bilingual download action with a descriptive PDF filename; the about section offers a preview link explicitly marked as opening a new tab. Keep both controls available on narrow screens.
 
 ## Content integrity
 
